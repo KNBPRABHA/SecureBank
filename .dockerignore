@@ -1,0 +1,11 @@
+venv/
+.git/
+.github/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+attacker.html
+mynotes.txt
+trivy-report.json
+requirements-dev.txt

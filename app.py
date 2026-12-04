@@ -112,5 +112,10 @@ def add_security_headers(response):
 
 print(app.config["SESSION_COOKIE_HTTPONLY"])
 
+@app.route("/health",methods=["GET"])
+def health():
+    return jsonify({"status":"healthy"}),200
+
+# Required for Docker networking; published host port is restricted to loopback in this lab.
 if __name__=="__main__": #start the flask application only if this script is run directly ie.when we execute app.py file, not when we import it as a module in another script
-    app.run(debug=False)
+    app.run(host="0.0.0.0",port=5000,debug=False) #nosec B104

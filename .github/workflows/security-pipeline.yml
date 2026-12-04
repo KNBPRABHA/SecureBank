@@ -29,7 +29,7 @@ jobs:
             - name: Install dependencies
               run: |
                     python -m pip install --upgrade pip
-                    pip install -r requirements.txt
+                    pip install -r requirements-dev.txt
             - name: Run automated tests
               run: pytest -v
 
@@ -59,3 +59,24 @@ jobs:
                 args: >
                     -Dsonar.organization=knbprabha
                     -Dsonar.projectKey=KNBPRABHA_SecureBank
+
+            - name: Run Trivy Dockerfile misconfiguration scan
+              run: |
+                    docker run --rm \
+                      -v "${{github.workspace}}:/project:ro" \
+                      aquasec/trivy:latest config \
+                      --severity HIGH,CRITICAL \
+                      --exit-code 1 \
+                      /project/Dockerfile
+            - name: Build Docker image
+              run: docker build -t securebank:${{ github.sha }} .
+
+            - name: Run Trivy container image vulnerability scan
+              run: |
+                    docker run --rm \
+                      -v /var/run/docker.sock:/var/run/docker.sock \
+                        aquasec/trivy:latest image \
+                        --scanners vuln \
+                        --severity HIGH,CRITICAL \
+                        --exit-code 1 \
+                        securebank:${{ github.sha }}
