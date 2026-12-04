@@ -1,6 +1,18 @@
-venv/
+# Python cache
 __pycache__/
 *.pyc
-.env
 .pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Local security testing files
 attacker.html
+mynotes.txt
+trivy-report.json
